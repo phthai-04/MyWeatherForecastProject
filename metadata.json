@@ -1,0 +1,6 @@
+{
+  "name": "Dự Báo Thời Tiết Việt Nam & Thế Giới",
+  "description": "Ứng dụng dự báo thời tiết chuyên sâu: thời tiết hiện tại, dự báo 24 giờ, 7 ngày, 30 ngày, biểu đồ nhiệt độ - lượng mưa và bản đồ thời tiết trực quan.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
