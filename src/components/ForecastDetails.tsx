@@ -43,13 +43,13 @@ export const ForecastDetails: React.FC<ForecastDetailsProps> = ({
     <div className="grid grid-cols-1 gap-4 sm:gap-6">
       {/* 1. Chi tiết chất lượng không khí (Air Quality Details) */}
       <div className="p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-xs space-y-4 transition-colors">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Heart className="w-4 h-4 text-rose-500" />
+            <Heart className="w-4 h-4 text-rose-500 shrink-0" />
             Chỉ số không khí & Sức khỏe (AQI)
           </h3>
           {airQuality && (
-            <span className={`text-xs font-bold ${airQuality.level.color}`}>
+            <span className={`text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 ${airQuality.level.color}`}>
               {airQuality.level.label}
             </span>
           )}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Clock, Compass, Loader2, MapPin, Navigation, Search, X } from 'lucide-react';
+import { Clock, Compass, Loader2, MapPin, Search, X } from 'lucide-react';
 import { POPULAR_CITIES } from '../data/vietnamCities';
 import { reverseGeocode, searchCities } from '../services/weatherApi';
 import { GeoLocation } from '../types/weather';
@@ -148,7 +148,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
           title="Lấy thời tiết tại vị trí hiện tại của bạn"
           className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-2 shrink-0 transition-colors cursor-pointer shadow-xs"
         >
-          <Navigation
+          <MapPin
             className={`w-4 h-4 text-sky-500 ${isLocating ? 'animate-pulse' : ''}`}
           />
           <span className="hidden sm:inline">Vị trí của tôi</span>
@@ -171,15 +171,15 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
                     <button
                       key={`${loc.id}-${loc.latitude}-${loc.longitude}`}
                       onClick={() => handleSelect(loc)}
-                      className={`w-full px-4 py-2.5 text-left flex items-center justify-between text-sm transition-colors cursor-pointer ${
+                      className={`w-full px-3 sm:px-4 py-2.5 text-left flex items-center justify-between gap-3 text-sm transition-colors cursor-pointer ${
                         isCurrent
                           ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 font-semibold'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                         <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
-                        <div>
+                        <div className="min-w-0 break-words leading-snug">
                           <span className="font-medium text-slate-900 dark:text-white">
                             {loc.name}
                           </span>
@@ -195,7 +195,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
                           )}
                         </div>
                       </div>
-                      <span className="text-xs text-slate-400 font-mono tabular-nums">
+                      <span className="text-[11px] sm:text-xs text-slate-400 font-mono tabular-nums shrink-0 whitespace-nowrap">
                         {loc.latitude.toFixed(2)}°, {loc.longitude.toFixed(2)}°
                       </span>
                     </button>

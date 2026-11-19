@@ -441,15 +441,15 @@ export const WeatherMapPage: React.FC<WeatherMapPageProps> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={onBackToForecast}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="hidden sm:flex px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold items-center gap-1.5 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 text-sky-500" />
-            <span className="hidden sm:inline">Về trang dự báo</span>
+            <span>Về trang dự báo</span>
           </button>
 
           <div>
             <h1 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Umbrella className="w-4 h-4 text-sky-500" />
+              <Umbrella className="hidden sm:block w-4 h-4 text-sky-500 shrink-0" />
               Bản đồ thời tiết & Radar mây mưa trực tiếp
             </h1>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -459,10 +459,10 @@ export const WeatherMapPage: React.FC<WeatherMapPageProps> = ({
         </div>
 
         {/* Center/Right: Quick Search & Map Style */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
           {/* In-Map Search Box */}
-          <div className="relative">
-            <div className="relative w-44 sm:w-60">
+          <div className="relative w-full sm:w-auto">
+            <div className="relative w-full sm:w-60">
               <input
                 type="text"
                 value={searchQuery}
@@ -524,7 +524,7 @@ export const WeatherMapPage: React.FC<WeatherMapPageProps> = ({
           {/* Fullscreen Toggle */}
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer shrink-0"
             title={isFullscreen ? 'Thu nhỏ giao diện' : 'Mở toàn màn hình'}
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}

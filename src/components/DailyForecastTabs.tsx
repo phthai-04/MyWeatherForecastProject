@@ -121,29 +121,29 @@ export const DailyForecastTabs: React.FC<DailyForecastTabsProps> = ({
                 {/* Main Row */}
                 <div
                   onClick={() => setExpandedDay(isExpanded ? null : day.date)}
-                  className="px-4 py-3 flex items-center justify-between gap-3 sm:gap-6 cursor-pointer hover:bg-slate-100/60 dark:hover:bg-slate-800/50 transition-colors"
+                  className="px-2.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-1 sm:gap-6 cursor-pointer hover:bg-slate-100/60 dark:hover:bg-slate-800/50 transition-colors"
                 >
                   {/* Day Name & Date */}
-                  <div className="w-28 sm:w-36 shrink-0">
-                    <div className="text-sm font-bold text-slate-900 dark:text-white">
+                  <div className="w-[72px] sm:w-36 shrink-0">
+                    <div className="text-[13px] sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                       {dayLabel}
                     </div>
-                    <div className="text-xs text-slate-400 font-mono tabular-nums">
+                    <div className="text-[11px] sm:text-xs text-slate-400 font-mono tabular-nums">
                       {dateStr}
                     </div>
                   </div>
 
                   {/* Weather Icon & Condition */}
-                  <div className="flex items-center gap-2.5 sm:w-44 shrink-0">
-                    <WeatherIcon code={day.weather_code} isDay={1} className="w-6 h-6 shrink-0" />
+                  <div className="flex items-center gap-1.5 sm:gap-2.5 sm:w-44 shrink-0">
+                    <WeatherIcon code={day.weather_code} isDay={1} className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
                     <span className="hidden sm:inline text-xs font-medium text-slate-700 dark:text-slate-300 truncate">
                       {cond.label}
                     </span>
                   </div>
 
                   {/* Rain Probability */}
-                  <div className="flex items-center gap-1.5 w-16 sm:w-20 text-xs font-medium text-sky-600 dark:text-sky-400 font-mono tabular-nums shrink-0">
-                    <Umbrella className="w-3.5 h-3.5" />
+                  <div className="flex items-center gap-1 sm:gap-1.5 sm:w-20 text-xs font-medium text-sky-600 dark:text-sky-400 font-mono tabular-nums shrink-0">
+                    <Umbrella className="w-3.5 h-3.5 shrink-0" />
                     <span>{day.precipitation_probability_max}%</span>
                   </div>
 
@@ -167,7 +167,7 @@ export const DailyForecastTabs: React.FC<DailyForecastTabsProps> = ({
                   </div>
 
                   {/* Compact Mobile Temp */}
-                  <div className="flex md:hidden items-center gap-2 font-mono tabular-nums text-xs">
+                  <div className="flex md:hidden items-center gap-1 font-mono tabular-nums text-xs shrink-0 whitespace-nowrap">
                     <span className="text-slate-400">{formatTemp(day.temperature_min, unit)}</span>
                     <span className="text-slate-300">/</span>
                     <span className="font-bold text-slate-900 dark:text-white">
@@ -176,7 +176,7 @@ export const DailyForecastTabs: React.FC<DailyForecastTabsProps> = ({
                   </div>
 
                   {/* Expand Chevron */}
-                  <div className="text-slate-400 pl-1">
+                  <div className="text-slate-400 sm:pl-1 shrink-0">
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </div>
                 </div>

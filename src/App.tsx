@@ -39,10 +39,8 @@ export default function App() {
     }
   });
 
-  // Dark / Light Theme
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    return document.documentElement.classList.contains('dark') || true;
-  });
+  // Dark / Light Theme (default: light mode)
+  const [isDark, setIsDark] = useState<boolean>(false);
 
   const [activeSection, setActiveSection] = useState<string>('section-overview');
 
@@ -177,14 +175,14 @@ export default function App() {
 
       {/* Top indeterminate loading indicator bar */}
       {isLoading && (
-        <div className="fixed top-16 left-0 right-0 z-50 h-1 bg-sky-950/10 dark:bg-sky-950/40 overflow-hidden pointer-events-none">
+        <div className="fixed top-14 sm:top-16 left-0 right-0 z-50 h-1 bg-sky-950/10 dark:bg-sky-950/40 overflow-hidden pointer-events-none">
           <div className="w-1/2 h-full bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-500 animate-loading-bar shadow-sm shadow-sky-500/50" />
         </div>
       )}
 
       {/* Floating loading toast badge when switching locations on forecast page */}
       {currentPage === 'forecast' && isLoading && weatherData && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none transition-all">
+        <div className="fixed top-[68px] sm:top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none transition-all">
           <div className="px-4 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-sky-500/40 flex items-center gap-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 backdrop-blur-md animate-in fade-in zoom-in-95">
             <Loader2 className="w-4 h-4 animate-spin text-sky-500 shrink-0" />
             <span>
@@ -306,17 +304,19 @@ export default function App() {
       )}
 
       {/* Clean Unboxed Footer */}
-      <footer className="mt-3 border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-6 text-xs text-slate-500 dark:text-slate-400 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span>Dữ liệu khí tượng Open-Meteo WMO</span>
-            <span aria-hidden="true">·</span>
-            <span>Radar RainViewer Live</span>
-            <span aria-hidden="true">·</span>
-            <span>Bản đồ OpenStreetMap</span>
+      <footer className="mt-3 border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-5 sm:py-6 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 transition-colors">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
+            <span className="whitespace-nowrap">Dữ liệu khí tượng Open-Meteo WMO</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span className="flex items-center gap-2 whitespace-nowrap">
+              <span>Radar RainViewer Live</span>
+              <span aria-hidden="true">·</span>
+              <span>Bản đồ OpenStreetMap</span>
+            </span>
           </div>
-          <div>
-            <span> {new Date().getFullYear()} Dự Báo Thời Tiết.</span>
+          <div className="text-slate-400 dark:text-slate-500 whitespace-nowrap">
+            <span>{new Date().getFullYear()} Dự Báo Thời Tiết.</span>
           </div>
         </div>
       </footer>

@@ -1,20 +1,44 @@
 <!doctype html>
-<html lang="vi" class="dark">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dự Báo Thời Tiết Việt Nam & Thế Giới</title>
-    <meta name="description" content="Ứng dụng dự báo thời tiết chuyên sâu: thời tiết hiện tại, dự báo 24 giờ, 7 ngày, 30 ngày, biểu đồ nhiệt độ - lượng mưa và bản đồ thời tiết trực quan." />
-    <meta property="og:title" content="Dự Báo Thời Tiết Việt Nam & Thế Giới" />
-    <meta property="og:description" content="Ứng dụng dự báo thời tiết chuyên sâu: thời tiết hiện tại, dự báo 24 giờ, 7 ngày, 30 ngày, biểu đồ nhiệt độ - lượng mưa và bản đồ thời tiết trực quan." />
+    <title>Thajs Weather – Dự Báo Thời Tiết Việt Nam &amp; Thế Giới</title>
+    <meta name="description" content="Theo dõi dự báo thời tiết hiện tại, 24 giờ, 7 ngày, 30 ngày, chỉ số AQI, biểu đồ nhiệt độ - lượng mưa và radar mây mưa trực tiếp cùng Thajs Weather." />
+    <meta name="keywords" content="thajs weather, ThajsWeather, dự báo thời tiết, dự báo thời tiết Việt Nam, radar mây mưa, thời tiết hôm nay, thời tiết 24h, thời tiết 7 ngày, thời tiết 30 ngày" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Thajs Weather" />
+    <meta property="og:site_name" content="Thajs Weather" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content="Thajs Weather – Dự Báo Thời Tiết Việt Nam &amp; Thế Giới" />
+    <meta property="og:description" content="Theo dõi dự báo thời tiết hiện tại, 24 giờ, 7 ngày, 30 ngày, chỉ số AQI, biểu đồ nhiệt độ - lượng mưa và radar mây mưa trực tiếp cùng Thajs Weather." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Thajs Weather – Dự Báo Thời Tiết Việt Nam &amp; Thế Giới" />
+    <meta name="twitter:description" content="Theo dõi dự báo thời tiết hiện tại, 24 giờ, 7 ngày, 30 ngày, chỉ số AQI, biểu đồ nhiệt độ - lượng mưa và radar mây mưa trực tiếp cùng Thajs Weather." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Thajs Weather",
+        "alternateName": ["ThajsWeather", "Thajs Weather Dự Báo Thời Tiết"],
+        "applicationCategory": "WeatherApplication",
+        "operatingSystem": "All",
+        "inLanguage": "vi",
+        "description": "Theo dõi dự báo thời tiết hiện tại, 24 giờ, 7 ngày, 30 ngày, chỉ số AQI, biểu đồ nhiệt độ - lượng mưa và radar mây mưa trực tiếp cùng Thajs Weather.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "VND"
+        }
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased font-sans selection:bg-cyan-500/30 selection:text-cyan-900 dark:selection:text-cyan-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
